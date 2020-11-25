@@ -5,12 +5,8 @@
 #   http://www.opensource.org/licenses/mit-license.php
 #
 
-# Uasge see readme.md
-# from network_esp8285 import wifi
-# from network_w5k import wlan
-
 SSID = "Sipeed_2.4G"
-PASW = "Sipeed123."
+PASW = "xxxxxxxx"
 
 def enable_esp32():
     from network_esp32 import wifi
@@ -30,8 +26,8 @@ def enable_esp32():
 
 enable_esp32()
 
-def enable_esp8285():
-    from network_esp8285 import wifi
+def enable_espat():
+    from network_espat import wifi
     if wifi.isconnected() == False:
         for i in range(5):
             try:
@@ -46,7 +42,9 @@ def enable_esp8285():
                 print(e)
     print('network state:', wifi.isconnected(), wifi.ifconfig())
 
-#enable_esp8285()
+#enable_espat()
+
+# from network_w5k import wlan
 
 try:
     import usocket as socket
